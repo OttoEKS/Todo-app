@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer utilities {
+  .drag-overlay {
+    @apply shadow-xl opacity-80 scale-[1.02] bg-white ring-1 ring-blue-500/20 z-50;
+  }
+  
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md shadow-sm border border-white/20;
+  }
+}
