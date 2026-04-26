@@ -1,36 +1,47 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
 
 export default function TodoInput({ onAdd }) {
   const [text, setText] = useState('');
+  const [dueDate, setDueDate] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (text.trim()) {
-      onAdd(text);
+      onAdd(text, dueDate);
       setText('');
+      setDueDate('');
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-4 border-b border-gray-100 bg-white/50">
-      <div className="relative flex items-center">
+    <form onSubmit={handleSubmit} className="retro-panel mb-6">
+      <div className="flex flex-col gap-4">
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="What needs to be done?"
-          className="w-full pl-4 pr-12 py-4 text-lg bg-white border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-gray-400 text-gray-700"
+          placeholder="INSERT COIN (ENTER TASK)"
+          className="retro-input w-full"
           autoFocus
         />
-        <button
-          type="submit"
-          disabled={!text.trim()}
-          className="absolute right-2 p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:hover:bg-indigo-600 transition-colors"
-          aria-label="Add task"
-        >
-          <Plus className="w-5 h-5" />
-        </button>
+        <div className="flex flex-col sm:flex-row gap-4 items-end">
+          <div className="flex-1 w-full">
+            <label className="block font-retro text-[10px] text-neon-pink mb-2">TIME LIMIT (OPTIONAL)</label>
+            <input 
+              type="datetime-local" 
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              className="font-mono text-base bg-black border-2 border-neon-pink text-neon-pink p-2 w-full outline-none focus:bg-neon-pink focus:text-black transition-colors"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={!text.trim()}
+            className="retro-btn w-full sm:w-auto text-lg py-3 px-6 h-[72px]"
+          >
+            START
+          </button>
+        </div>
       </div>
     </form>
   );

@@ -1,57 +1,45 @@
-# React + Tailwind CSS To-Do App
+# Arcade To-Do App
 
-A clean, modern, and fully functional To-Do application built with React and Tailwind CSS. This project demonstrates state management, drag-and-drop functionality, and local storage persistence.
+A fully functional, retro-arcade-themed To-Do application built with React and Tailwind CSS. The project has been completely overhauled from a modern glassmorphism design to an 8-bit aesthetic, complete with neon colors, pixel fonts, and CRT scanline effects.
 
-## 🚀 Features
+## 🚀 New Features & Arcade Updates
 
-- **Add Tasks**: Easily add new tasks to your list.
-- **Inline Editing**: Double-click on any task text to quickly edit it inline.
-- **Mark as Complete**: Toggle tasks as complete or incomplete with a smooth visual transition (strikethrough and color changes).
-- **Delete Tasks**: Remove individual tasks using the hover-reveal delete button.
-- **Filter Tasks**: View All, Active, or Completed tasks seamlessly.
-- **Clear Completed**: One-click removal of all finished tasks.
-- **Drag-and-Drop**: Reorder your tasks dynamically using the drag handle on the left of each item.
-- **Persistence**: All tasks and their current order are saved to `localStorage`, so your data persists even after refreshing the page.
+- **Retro Aesthetic**: Total UI overhaul featuring dark modes, chunky borders, `Press Start 2P` fonts, and scanline overlays to mimic classic CRT arcade monitors.
+- **Maps (Categories)**: Tasks are now sorted into custom "Maps" (like levels in a game). You can create new maps and jump between them to see different task lists.
+- **Time Limits (Due Dates)**: Tasks now support precise time limits. Using a datetime picker, you can assign deadlines down to the minute.
+- **Calendar Sidebar**: A visual calendar sits on the left of your screen. Days with pending tasks are highlighted, and clicking a day filters the list to show only tasks due then.
+- **Drag-and-Drop**: Retained the smooth drag-and-drop reordering functionality from `@dnd-kit`, now styled to match the blocky retro theme.
+- **Persistence**: All tasks, due dates, and custom Maps are saved securely to `localStorage` so you never lose your progress.
 
 ## 🛠️ Tools & Technologies Used
 
-- **React (via Vite)**: For building the UI components and managing application state. Vite provides an extremely fast development server and optimized build process.
-- **Tailwind CSS**: A utility-first CSS framework used for styling the app, ensuring a clean, minimal, and responsive design without writing custom CSS files (mostly).
-- **@dnd-kit**: A modern, lightweight, and accessible drag-and-drop toolkit for React. We use `@dnd-kit/core`, `@dnd-kit/sortable`, and `@dnd-kit/utilities` to enable task reordering.
-- **Lucide React**: For beautiful, crisp SVG icons (e.g., drag handle, checkmark, delete cross).
+- **React (via Vite)**: For building the UI components and managing application state.
+- **Tailwind CSS**: A utility-first CSS framework heavily customized to generate neon colors and blocky shadows without custom CSS files (mostly).
+- **@dnd-kit**: A modern, lightweight drag-and-drop toolkit for React.
+- **Google Fonts**: Utilizing `Press Start 2P` and `VT323` for authentic pixelated typography.
 
 ## 📂 Project Structure
 
 ```text
-├── index.html            # Main HTML entry point
-├── package.json          # Project metadata and dependencies
-├── vite.config.js        # Vite build configuration
-├── tailwind.config.js    # Tailwind CSS configuration
-├── postcss.config.js     # PostCSS configuration for Tailwind
+├── index.html            # Main HTML entry point, imports retro fonts
+├── tailwind.config.js    # Tailwind configuration including custom neon colors
 └── src/
-    ├── main.jsx          # React initialization and DOM mounting
-    ├── index.css         # Base Tailwind imports and global utility classes
-    ├── App.jsx           # Main application state and drag-and-drop context
+    ├── index.css         # Custom CRT scanline effects and arcade utility classes
+    ├── App.jsx           # Main state management for Maps, Todos, and Layout
     └── components/
-        ├── TodoInput.jsx # Input field for adding tasks
-        ├── TodoList.jsx  # Wrapper for the sortable list
-        ├── TodoItem.jsx  # Individual task item (handles drag, edit, toggle, delete)
-        └── FilterBar.jsx # Bottom bar with task count, filters, and clear button
+        ├── Calendar.jsx  # Left sidebar calendar component
+        ├── MapSelector.jsx # UI for managing and switching task categories
+        ├── TodoInput.jsx # Input field supporting specific datetime selection
+        ├── TodoList.jsx  # Sortable list container
+        ├── TodoItem.jsx  # Individual task item with retro checkboxes and due date displays
+        └── FilterBar.jsx # Bottom status bar acting as an arcade HUD
 ```
-
-## 💻 How It Works
-
-1. **State Management**: The core state is managed in `App.jsx` using the `useState` hook. The state is initialized by reading from `localStorage`.
-2. **Persistence**: A `useEffect` hook listens for any changes to the `todos` array and automatically updates `localStorage`.
-3. **Drag and Drop**: `@dnd-kit` wraps the `TodoList` in a `DndContext` and `SortableContext`. Each `TodoItem` is equipped with a `useSortable` hook to handle drag events and provide the necessary transform styles.
-4. **Filtering**: The active filter state (`all`, `active`, `completed`) determines which tasks are passed down to the `TodoList` component.
-5. **Editing**: `TodoItem` maintains its own local `isEditing` state. When double-clicked, it swaps the text span for an input field. On blur or enter key, it commits the change back to the main state in `App.jsx`.
 
 ## ⚙️ Setup Instructions
 
 **Prerequisites:** You must have [Node.js](https://nodejs.org/) installed on your machine.
 
-1. **Clone the repository** (if you haven't already).
+1. **Clone the repository**.
 2. **Navigate to the project folder**:
    ```bash
    cd To-do_app

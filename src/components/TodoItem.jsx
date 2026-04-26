@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, X, Check } from 'lucide-react';
 
 export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -46,32 +45,41 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
     }
   };
 
+  const formatDueDate = (dateString) => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    return date.toLocaleString('en-US', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).toUpperCase();
+  };
+
+  const isOverdue = todo.dueDate && new Date(todo.dueDate) < new Date();
+
   return (
     <div
       ref={setNodeRef}
       style={style}
-      className={`group flex items-center gap-3 p-4 bg-white transition-colors hover:bg-gray-50 ${isDragging ? 'drag-overlay' : ''}`}
+      className={`group flex items-center gap-4 p-4 border-b-2 border-neon-green bg-black transition-colors ${isDragging ? 'drag-overlay' : ''} ${todo.completed ? 'opacity-50' : ''}`}
     >
       <div 
         {...attributes} 
         {...listeners}
-        className="cursor-grab active:cursor-grabbing p-1 text-gray-300 hover:text-gray-500 transition-colors"
+        className="cursor-grab active:cursor-grabbing font-mono text-neon-green hover:text-white transition-colors"
+        title="Drag to reorder"
       >
-        <GripVertical className="w-5 h-5" />
+        [::]
       </div>
 
       <button
         onClick={() => onToggle(todo.id)}
-        className={`flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
+        className={`flex-shrink-0 w-8 h-8 flex items-center justify-center font-retro text-sm border-2 transition-colors ${
           todo.completed 
-            ? 'bg-emerald-500 border-emerald-500 text-white' 
-            : 'border-gray-300 hover:border-indigo-400'
+            ? 'border-neon-green text-neon-green shadow-[0_0_10px_#39ff14]' 
+            : 'border-neon-pink text-transparent hover:border-neon-green hover:text-neon-green'
         }`}
       >
-        {todo.completed && <Check className="w-4 h-4" strokeWidth={3} />}
+        {todo.completed ? 'X' : ''}
       </button>
 
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 flex flex-col justify-center">
         {isEditing ? (
           <input
             ref={editInputRef}
@@ -80,26 +88,31 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
             onChange={(e) => setEditText(e.target.value)}
             onBlur={handleEditSubmit}
             onKeyDown={handleKeyDown}
-            className="w-full px-2 py-1 text-lg bg-white border border-indigo-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full font-mono text-xl bg-black border-2 border-neon-cyan text-neon-cyan p-2 outline-none"
           />
         ) : (
           <span 
             onDoubleClick={() => setIsEditing(true)}
-            className={`block truncate text-lg transition-colors cursor-text ${
-              todo.completed ? 'text-gray-400 line-through' : 'text-gray-700'
+            className={`block truncate font-mono text-xl uppercase transition-colors cursor-text ${
+              todo.completed ? 'text-gray-500 line-through' : 'text-neon-green'
             }`}
           >
             {todo.text}
+          </span>
+        )}
+        {todo.dueDate && (
+          <span className={`font-retro text-[10px] mt-2 ${isOverdue && !todo.completed ? 'text-red-500 animate-pulse' : 'text-neon-cyan'}`}>
+            TIME LIMIT: {formatDueDate(todo.dueDate)}
           </span>
         )}
       </div>
 
       <button
         onClick={() => onDelete(todo.id)}
-        className="opacity-0 group-hover:opacity-100 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+        className="opacity-0 group-hover:opacity-100 font-retro text-xs text-red-500 hover:text-red-400 p-2 border-2 border-transparent hover:border-red-500 transition-all"
         aria-label="Delete task"
       >
-        <X className="w-5 h-5" />
+        DEL
       </button>
     </div>
   );

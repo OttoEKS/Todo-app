@@ -3,7 +3,7 @@ import TodoItem from './TodoItem';
 
 export default function TodoList({ todos, onToggle, onDelete, onEdit }) {
   return (
-    <div className="divide-y divide-gray-100">
+    <div className="flex flex-col">
       {todos.map(todo => (
         <TodoItem 
           key={todo.id} 
